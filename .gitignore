@@ -1,2 +1,4 @@
 *.rbc
 *.fyc
+node_modules/
+dist/
