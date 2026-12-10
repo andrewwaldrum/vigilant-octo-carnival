@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inflatable Structure Simulator</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header id="toolbar">
+    <div class="brand">Inflatable Sim <span id="config-name"></span></div>
+    <div class="group">
+      <button id="btn-open" title="Open a JSON config (Ctrl/Cmd+O)">Open…</button>
+      <button id="btn-save" title="Save the config back to its file (Ctrl/Cmd+S)">Save</button>
+      <button id="btn-save-as" title="Save the config to a new file">Save as…</button>
+      <select id="sel-example" title="Load an example config"><option value="">Examples…</option></select>
+    </div>
+    <div class="group">
+      <button id="btn-run" class="primary" title="Run / pause (Space)">Run</button>
+      <button id="btn-step" title="Advance one load step">Step</button>
+      <button id="btn-reset" title="Rebuild the model from the config (R)">Reset</button>
+    </div>
+    <div class="group">
+      <button id="btn-csv" title="Download the result table as CSV">Results CSV</button>
+      <button id="btn-json" title="Download config, model info and results as JSON">Results JSON</button>
+    </div>
+    <input id="file-input" type="file" accept=".json,application/json" hidden />
+  </header>
+
+  <main id="viewport">
+    <section id="hud" aria-live="polite"></section>
+    <section id="legend">
+      <div id="legend-title"></div>
+      <canvas id="legend-bar" width="220" height="12"></canvas>
+      <div class="legend-labels"><span id="legend-min"></span><span id="legend-max"></span></div>
+      <div id="legend-cats"></div>
+    </section>
+    <section id="chart-panel">
+      <div class="chart-head">
+        <label>y <select id="sel-chart-y"></select></label>
+        <span class="chart-x">vs indenter displacement</span>
+      </div>
+      <div id="chart-legend"></div>
+      <canvas id="chart"></canvas>
+      <div id="chart-tip" hidden></div>
+    </section>
+    <div id="toast" hidden></div>
+    <div id="drop-hint" hidden>Drop a JSON config to load it</div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

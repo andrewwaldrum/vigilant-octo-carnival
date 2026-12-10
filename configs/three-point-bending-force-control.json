@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "name": "Force-controlled bending with unloading",
+  "geometry": {
+    "type": "tube",
+    "length": 2,
+    "radius": 0.1,
+    "caps": "hemisphere",
+    "circumferentialSegments": 32
+  },
+  "material": {
+    "youngsModulus": 500000000,
+    "poissonRatio": 0.3,
+    "thickness": 0.0005,
+    "density": 1100,
+    "tensionOnly": true,
+    "bendingFactor": 1
+  },
+  "gas": {
+    "model": "isothermal",
+    "gaugePressure": 20000,
+    "ambientPressure": 101325,
+    "gamma": 1.4
+  },
+  "supports": {
+    "type": "rollers",
+    "span": 1.6,
+    "radius": 0.03,
+    "friction": 0.3
+  },
+  "indenter": {
+    "shape": "cylinder",
+    "radius": 0.05,
+    "length": 0.4,
+    "size": [
+      0.1,
+      0.05,
+      0.4
+    ],
+    "edgeRadius": 0.01,
+    "x": 0,
+    "friction": 0.3,
+    "control": "force",
+    "maxDisplacement": 0.1,
+    "maxForce": 120,
+    "mass": 2,
+    "speed": 0.05,
+    "unload": true
+  },
+  "solver": {
+    "mode": "quasistatic",
+    "relaxation": "fire",
+    "inflationSteps": 2,
+    "loadSteps": 12,
+    "tolerance": 0.01,
+    "maxIterationsPerStep": 8000,
+    "minIterationsPerStep": 50,
+    "gravity": [
+      0,
+      -9.81,
+      0
+    ],
+    "damping": "auto",
+    "stiffnessDampingRatio": 0.1,
+    "massScaling": 1,
+    "timeStepSafety": 0.5,
+    "contactStiffness": 0.1,
+    "inflationTime": 0.2,
+    "settleTime": 0.3
+  }
+}
